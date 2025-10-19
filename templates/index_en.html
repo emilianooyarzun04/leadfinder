@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LeadFinder – Find new clients automatically</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <div class="lang-switch">
+        <a href="/lang/sv">🇸🇪 Svenska</a> | 🇬🇧 English
+    </div>
+    <h1>🔍 Find new clients automatically</h1>
+    <p>Type an industry or city to generate leads</p>
+    <form action="/generate" method="post">
+        <input type="text" name="query" placeholder="Ex: restaurants in Stockholm" required>
+        <button type="submit">Generate leads</button>
+    </form>
+</div>
+</body>
+</html>

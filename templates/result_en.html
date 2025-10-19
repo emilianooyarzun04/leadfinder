@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Results – {{ query }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <div class="lang-switch">
+        <a href="/lang/sv">🇸🇪 Svenska</a> | 🇬🇧 English
+    </div>
+    <h1>Results for "{{ query }}"</h1>
+    <table>
+        <tr>
+            <th>Company</th><th>City</th><th>Email</th><th>Phone</th>
+        </tr>
+        {% for lead in leads %}
+        <tr>
+            <td>{{ lead.name }}</td><td>{{ lead.city }}</td><td>{{ lead.email }}</td><td>{{ lead.phone }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="/">🔙 New search</a>
+</div>
+</body>
+</html>

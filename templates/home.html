@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <title>AI LeadMailer v1</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <h1>AI LeadMailer v1</h1>
+    <p class="muted">Ladda upp en CSV med kolumnerna <b>name, email, industry</b>. Välj ton och ämne. Få personliga mejl.</p>
+
+    <form action="/generate" method="post" enctype="multipart/form-data" class="card">
+      <label>CSV-fil (name,email,industry)</label>
+      <input type="file" name="csvfile" accept=".csv" required>
+
+      <div class="grid">
+        <div>
+          <label>Ton</label>
+          <select name="tone">
+            <option value="vänlig">Vänlig</option>
+            <option value="formell">Formell</option>
+            <option value="säljande">Säljande</option>
+            <option value="avslappnad">Avslappnad</option>
+          </select>
+        </div>
+        <div>
+          <label>Max antal leads i denna batch</label>
+          <input type="number" name="limit" value="50" min="1" max="500">
+        </div>
+      </div>
+
+      <label>Ämne (subject) – visas i mottagarens inkorg</label>
+      <input type="text" name="subject" placeholder="Ex: Snabb idé för att öka bokningar nästa vecka" required>
+
+      <button type="submit">Generera mejl</button>
+    </form>
+
+    <div class="help">
+      <details>
+        <summary>Exempel på CSV (kopiera till egen fil):</summary>
+<pre>name,email,industry
+Sara Nilsson,sara@example.com,Bygg
+Jonas Ek,jonas@salong.se,Frisör
+Kalle Berg,kalle@butik.se,E-handel
+</pre>
+      </details>
+    </div>
+  </div>
+</body>
+</html>
